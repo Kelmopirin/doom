@@ -1,3 +1,4 @@
+import math
 class vec2:
     def __init__(self, x, y):
         self.x = x
@@ -16,6 +17,11 @@ class vec2:
 
     def __repr__(self):
         return f"vec2({self.x}, {self.y})"
+    def rotate(self,alfa):
+        x=math.cos(alfa)*self.x-math.sin(alfa)*self.y
+        y=math.sin(alfa)*self.x+math.cos(alfa)*self.y
+        self.x=x
+        self.y=y
 
 def length(vec):
     return (vec.x**2 + vec.y**2)**0.5
