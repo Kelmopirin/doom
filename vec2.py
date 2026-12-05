@@ -20,8 +20,7 @@ class vec2:
     def rotate(self,alfa):
         x=math.cos(alfa)*self.x-math.sin(alfa)*self.y
         y=math.sin(alfa)*self.x+math.cos(alfa)*self.y
-        self.x=x
-        self.y=y
+        return vec2(x,y)
 
 def length(vec):
     return (vec.x**2 + vec.y**2)**0.5

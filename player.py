@@ -10,6 +10,6 @@ class Player:
     def move(self,val):
         self.pos=self.pos+self.dir*self.speed*val
     def left(self):
-        self.dir.rotate(-0.001)
+        self.dir=self.dir.rotate(-0.001)
     def right(self):
-        self.dir.rotate(0.001)
+        self.dir=self.dir.rotate(0.001)

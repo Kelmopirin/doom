@@ -24,13 +24,17 @@ def main():
         if keys[pygame.K_d]:
             player.right()
         
-        ray=Ray(player.pos,player.dir)
-        ray.intersect(wall)
-
+        rays=[]
+        for i in range(-10,11):
+            rays.append(Ray(player.pos,player.dir.rotate(i*0.07)))
+        for ray in rays:
+            ray.intersect(wall)
+        
         screen.fill((0,0,0))
         player.draw(screen)
         wall.draw(screen)
-        ray.draw(screen)
+        for ray in rays:
+            ray.draw(screen)
         pygame.display.flip()
 
 if __name__=="__main__":
