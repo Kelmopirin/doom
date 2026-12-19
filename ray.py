@@ -29,4 +29,9 @@ class Ray:
         if self.end:
             pygame.draw.line(screen,(0,255,0),(self.start.x,self.start.y),(self.end.x,self.end.y))
     def draw_3d(self,screen,x,w):
-        pygame.draw.rect(screen,(255,255,255),(x,0,w,self.t))
+        if self.t <= 0:
+            return
+        screen_height=400
+        wall_height=min(screen_height,screen_height*64/self.t)
+        top=(screen_height-wall_height)/2
+        pygame.draw.rect(screen,(255,255,255),(x,top,w,wall_height))
