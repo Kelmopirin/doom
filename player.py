@@ -9,7 +9,7 @@ class Player:
         pygame.draw.circle(screen,(255,0,0),(self.pos.x,self.pos.y),10)
     def move(self,val):
         self.pos=self.pos+self.dir*self.speed*val
-    def left(self):
-        self.dir=self.dir.rotate(-0.001)
-    def right(self):
-        self.dir=self.dir.rotate(0.001)
+    def left(self,dt):
+        self.dir=self.dir.rotate(-0.001*dt)
+    def right(self,dt):
+        self.dir=self.dir.rotate(0.001*dt)

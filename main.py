@@ -8,34 +8,43 @@ def main():
     WIDTH,HEIGTH=600,400
     screen=pygame.display.set_mode((WIDTH,HEIGTH))
     player=Player(WIDTH/2,HEIGTH/2)
-    wall=Wall(vec2(300,100),vec2(500,300))
+    file = open("walls.txt","r")
+    walls=[]
+    for line in file:
+        x1,y1,x2,y2=map(int,line.split())
+        walls.append(Wall(vec2(x1,y1),vec2(x2,y2))) 
+    clock=pygame.time.Clock()
     while True:
+        dt=clock.tick(60)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 return
         keys=pygame.key.get_pressed()
         if keys[pygame.K_w]:
-            player.move(1)
+            player.move(2*dt)
         if keys[pygame.K_s]:
-            player.move(-1)
+            player.move(-2*dt)
         if keys[pygame.K_a]:
-            player.left()
+            player.left(dt)
         if keys[pygame.K_d]:
-            player.right()
+            player.right(dt)
         
         rays=[]
         for i in range(-10,11):
             rays.append(Ray(player.pos,player.dir.rotate(i*0.07)))
         for ray in rays:
-            ray.intersect(wall)
+            for wall in walls:
+                ray.intersect(wall)
         
         screen.fill((0,0,0))
         player.draw(screen)
-        wall.draw(screen)
+        for wall in walls:
+            wall.draw(screen)
         for ray in rays:
             ray.draw(screen)
         pygame.display.flip()
+        
 
 if __name__=="__main__":
     main()
