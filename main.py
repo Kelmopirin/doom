@@ -43,7 +43,8 @@ def main():
         #    wall.draw(screen)
         for ray in rays:
             ray.draw(screen)
-        rays[0].draw_3d(screen)
+        for i in range(len(rays)):
+            rays[i].draw_3d(screen,i*WIDTH/20,WIDTH/20)
         pygame.display.flip()
         
 
