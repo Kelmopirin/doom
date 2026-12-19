@@ -38,11 +38,12 @@ def main():
                 ray.intersect(wall)
         
         screen.fill((0,0,0))
-        player.draw(screen)
-        for wall in walls:
-            wall.draw(screen)
+        #player.draw(screen)
+        #for wall in walls:
+        #    wall.draw(screen)
         for ray in rays:
             ray.draw(screen)
+        rays[0].draw_3d(screen)
         pygame.display.flip()
         
 

@@ -28,3 +28,5 @@ class Ray:
     def draw(self,screen):
         if self.end:
             pygame.draw.line(screen,(0,255,0),(self.start.x,self.start.y),(self.end.x,self.end.y))
+    def draw_3d(self,screen):
+        pygame.draw.rect(screen,(255,255,255),(0,0,20,self.t))
