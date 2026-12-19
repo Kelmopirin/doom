@@ -1,6 +1,7 @@
 import pygame
 from vec2 import vec2
 from wall import Wall
+import math
 class Ray:
     def __init__(self,start,dir):
         self.start=start

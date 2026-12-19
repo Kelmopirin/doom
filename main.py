@@ -3,6 +3,7 @@ from vec2 import vec2
 from player import Player
 from wall import Wall
 from ray import Ray
+import math
 
 def main():
     WIDTH,HEIGTH=600,400
@@ -31,8 +32,10 @@ def main():
             player.right(dt)
         
         rays=[]
-        for i in range(-10,11):
-            rays.append(Ray(player.pos,player.dir.rotate(i*0.07)))
+        ray_num=100
+        fov=math.pi*2/3
+        for i in range(-ray_num//2,ray_num//2+1):
+            rays.append(Ray(player.pos,player.dir.rotate(i*fov/ray_num)))
         for ray in rays:
             for wall in walls:
                 ray.intersect(wall)
@@ -41,10 +44,10 @@ def main():
         #player.draw(screen)
         #for wall in walls:
         #    wall.draw(screen)
-        for ray in rays:
-            ray.draw(screen)
+        #for ray in rays:
+        #    ray.draw(screen)
         for i in range(len(rays)):
-            rays[i].draw_3d(screen,i*WIDTH/20,WIDTH/20)
+            rays[i].draw_3d(screen,i*WIDTH/ray_num,WIDTH/ray_num)
         pygame.display.flip()
         
 
