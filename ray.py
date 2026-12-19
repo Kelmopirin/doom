@@ -6,6 +6,7 @@ class Ray:
         self.start=start
         self.dir=dir
         self.end=None
+        self.t=-1
     def intersect(self,wall):
         x1=self.start.x
         y1=self.start.y
@@ -21,8 +22,9 @@ class Ray:
             return
         t=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/denominator
         u=-((x1-x2)*(y1-y3)-(y1-y2)*(x1-x3))/denominator
-        if t>0 and u>0 and u<1:
+        if t>0 and u>0 and u<1 and (t < self.t or self.t == -1):
             self.end=self.start+self.dir*t
+            self.t=t
     def draw(self,screen):
         if self.end:
             pygame.draw.line(screen,(0,255,0),(self.start.x,self.start.y),(self.end.x,self.end.y))
